@@ -103,6 +103,7 @@ function App() {
       setUserRole('student');
 
     } catch (err) {
+      console.log("ERROR:", err);
       const errorMsg = axios.isAxiosError(err)
         ? (err as AxiosError<{ error: string }>).response?.data?.error || err.message
         : 'Failed to join session';
